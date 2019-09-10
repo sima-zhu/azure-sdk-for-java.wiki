@@ -1,11 +1,11 @@
-1. [Storage Blob 10.x to 12.x]
+1. [Blob 10.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
 
-1. [Storage File 10.x to 12.x]
+1. [File 10.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
 
-1. [Storage Queue 10.x to 12.x]
+1. [Queue 10.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
 
-1. [Storage Blob 8.x to 12.x]
+1. [Blob 8.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
 
-1. [Storage File 8.x to 12.x]
+1. [File 8.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
 
-1. [Storage Queue 8.x to 12.x]
+1. [Queue 8.x to 12.x](https://github.com/sima-zhu/azure-sdk-for-java/wiki/)
