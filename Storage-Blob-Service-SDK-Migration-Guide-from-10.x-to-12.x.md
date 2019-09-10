@@ -15,7 +15,8 @@ There are 3 ways of authenticating the client.
 ### Connection string 
 In V12, we allow to build connection string through the builder.
 ```
-BlockBlobClient client = new BlobClientBuilder().connectionstring("${connectionstring}").buildBlockBlobClient();
+BlockBlobClient client = new BlobClientBuilder()
+              .connectionstring("${connectionstring}").buildBlockBlobClient();
 ```
 ### SAS token
 You can also build the SAS token through the client builder `endpoint`.
