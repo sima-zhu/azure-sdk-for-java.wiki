@@ -13,12 +13,12 @@ Each type (Container, Blob, etc.) has both a sync and async client. It is easy a
 
 * Example of using Async API in V12. (Suppose the `containerClienthas` been initialized. Please refer the [build client](#build-client) section.)
 ```
-Mono containerClient.create();
+Mono<Response<BlobProperties>> response = containerClient.getProperties();
 ```
 
 * Example of usingSync API in V12
 ```
-containerClient.create();
+BlobProperties blobProperties = containerClient.getProperties();
 ```
 ## Added Maven dependency
 ```
