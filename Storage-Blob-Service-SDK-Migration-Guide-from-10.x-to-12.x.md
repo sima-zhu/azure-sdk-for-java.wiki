@@ -11,7 +11,7 @@ Perf increases over purely synchronous HTTP Clients (e.g. OkHttp). In our long r
 ## Provide sis by side sync-over-async APIs
 Each type (Container, Blob, etc.) has both a sync and async client. It is easy and intuitive to use whichever one is preferable in a given context without having to bother about clutter from the other.
 
-* Example of using Async API in V12. (Suppose the `containerClienthas` been initialized. Please refer the [build client](#build-client) section.)
+* Example of using Async API in V12. (Suppose the `containerClienthas` been initialized. Please refer the [Build Client](#build-client) section.)
 ```
 Mono<Response<BlobProperties>> response = containerClient.getProperties();
 ```
