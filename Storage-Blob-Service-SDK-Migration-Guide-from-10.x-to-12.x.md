@@ -2,6 +2,24 @@ In this section, we list main changes you need to be aware of when converting yo
 ## Prerequisites
 Java Development Kit (JDK) with version 8 or above
 
+## Update reactive framework from RxJava to Reactor
+The biggest payoff here is the switch to Reactor and ReactorNetty. Both Reactor and Reactor-Netty are much more mature than the ReactiveX + custom-ReactiveX-Netty-interface we were using. Both Reactor and ReactorNetty are maintained by Spring and support other large projects, making them safer and more modern, while similar to what was present in v10. For more info, please refer [Reactor Project](https://projectreactor.io/)
+
+## Performance Increase by using ReactorNetty
+Perf increases over purely synchronous HTTP Clients (e.g. OkHttp). In our long running stress tests, we have observed 3x better performance using Reactor-Netty over OkHttp when using our sync apis. The async apis perform even better. Stress tests result. (placeholder)
+
+## Provide sis by side sync-over-async APIs
+Each type (Container, Blob, etc.) has both a sync and async client. It is easy and intuitive to use whichever one is preferable in a given context without having to bother about clutter from the other.
+
+* Example of using Async API in V12. (Suppose the `containerClienthas` been initialized. Please refer the [build client](#build-client) section.)
+```
+Mono containerClient.create();
+```
+
+* Example of usingSync API in V12
+```
+containerClient.create();
+```
 ## Added Maven dependency
 ```
 <dependency>
@@ -18,8 +36,13 @@ In V12, we allow to build connection string through the builder.
 BlockBlobClient client = new BlobClientBuilder()
               .connectionstring("${connectionstring}").buildBlockBlobClient();
 ```
+
 ### SAS token
-You can also build the SAS token through the client builder `endpoint`.
+You can build the SAS token through the client builder `endpoint`. Adds the sasToken from portal at the end of the endpoint. Refer the [documentation](https://github.com/Azure/azure-sdk-for-java/tree/azure-storage-file_12.0.0-preview.3/sdk/storage/azure-storage-blob/README.md) for more info.
+e.g. 
+```
+https://${accountName}.blob.core.windows.net/?${sasToken}
+```
 
 The other way to do that is to use the `generateSASToken` API
 ```
@@ -43,9 +66,10 @@ String contentType = "type";
 String version = Constants.HeaderConstants.TARGET_STORAGE_VERSION;
 String sas = fileClient.generateSAS(identifier, permissions, expiryTime, startTime, version, sasProtocol,
             ipRange, cacheControl, contentDisposition, contentEncoding, contentLanguage, contentType);
+SASTokenCredential credential = SASTokenCredential.fromSASTokenString(sas);
 ```
 ## Build Client
-
+In V12, you need to use the client builder to build the clients. Constructor pattern  is not available. Rename all 
 ## Sync APIs
 
 ## Async APIs
