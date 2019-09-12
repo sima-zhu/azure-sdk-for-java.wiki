@@ -69,7 +69,26 @@ String sas = fileClient.generateSAS(identifier, permissions, expiryTime, startTi
 SASTokenCredential credential = SASTokenCredential.fromSASTokenString(sas);
 ```
 ## Build Client
-In V12, you need to use the client builder to build the clients. Constructor pattern  is not available. Rename all 
+In V12, you need to use the client builder to build the clients. Constructor pattern is not available.
+Create client in v10:
+```
+final BlockBlobURL blobURL = new BlockBlobURL(
+    new URL("https://" + accountName + ".blob.core.windows.net/mycontainer/myimage.jpg"), 
+        StorageURL.createPipeline(creds, new PipelineOptions())
+);
+```
+Build Sync client in v12:
+```
+final BlockBlobClient blobClient = new BlobClientBuilder().endpoint("<your-storage-blob-url>")
+        .credential("<your-sasToken>")
+        .buildBlockBlobClient();
+```
+Build Async client in v12:
+```
+final BlockBlobAsyncClient blobAsyncClient = new BlobClientBuilder().endpoint("<your-storage-blob-url>")
+        .credential("<your-sasToken>")
+        .buildBlockBlobAsyncClient();
+``` 
 ## Sync APIs
 
 ## Async APIs
