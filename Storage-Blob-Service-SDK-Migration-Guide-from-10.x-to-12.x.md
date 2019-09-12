@@ -8,6 +8,36 @@ The biggest payoff here is the switch to Reactor and ReactorNetty. Both Reactor 
 ## Performance Increase by using ReactorNetty
 Perf increases over purely synchronous HTTP Clients (e.g. OkHttp). In our long running stress tests, we have observed 3x better performance using Reactor-Netty over OkHttp when using our sync apis. The async apis perform even better. Stress tests result. (placeholder)
 
+## Rename client:
+Class name in V10:
+```
+ServiceURL
+ContainerURL
+BlobURL
+BlockBlobURL
+AppendBlobURL
+PageBlobURL
+```
+Sync Class name in V12:
+```
+BlobServiceClient
+ContainerClient
+BlobClient
+BlockBlobClient
+AppendBlobClient
+PageBlobClient
+```
+
+Async Class name in V12:
+```
+BlobServiceAsyncClient
+ContainerAsyncClient
+BlobAsyncClient
+BlockBlobAsyncClient
+AppendBlobAsyncClient
+PageBlobAsyncClient
+```
+
 ## Provide sis by side sync-over-async APIs
 Each type (Container, Blob, etc.) has both a sync and async client. It is easy and intuitive to use whichever one is preferable in a given context without having to bother about clutter from the other.
 
@@ -90,5 +120,27 @@ final BlockBlobAsyncClient blobAsyncClient = new BlobClientBuilder().endpoint("<
         .buildBlockBlobAsyncClient();
 ``` 
 ## Sync APIs
-
+For most of async APIs in V10, we will find corresponding sync APIs.
+E.g. Async API `getProperties()` in V10:
+```
+Single<BlobGetPropertiesResponse> response = blobURL.getProperties();
+```
+Corresponding sync API in V12:
+```
+BlobProperties blobProperties = containerClient.getProperties();
+```
 ## Async APIs
+In V12, we have provided single event Async API (`Mono`) and Multiple event Async API (`PageFlux`)
+E.g. Single event in V10:
+
+E.g. Multiple events in V10:
+
+E.g. Single event in V12:
+
+E.g. Multiple events in V12:
+
+## Pagination:
+Instead of `Single<ListT>` in V10, V12 provids two Pagination class `PagedIterable<T>` over Sync and `PageFlux<T>` over Async.
+
+## `BlobInputStream` and `BlobOutputStream`
+With the addition of Sync APIs, `BlobInputStream` and `BlobOutputStream` fit nicely within this story. Customers who have long depended on these types will find the same interface and will require minimal upgrade. We will also be adding Client-Side Encryption as we bring the library to full parity.
