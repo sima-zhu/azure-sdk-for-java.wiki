@@ -14,7 +14,7 @@
 # Azure Java SDK build fields
 
 ## From Field.java
-
+The class [Field](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/Field.java)
 ```
 List<Field> fields = new ArrayList<Field>();
 // Build Hotel name
@@ -29,6 +29,8 @@ Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
 ## From FieldBuilder.java
+The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
+Annotations are under [indexes pkg](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/indexes/SimpleFieldProperty.java).
 The hotel class can reference [link](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/test/java/com/azure/search/documents/test/environment/models/Hotel.java).
 Once the hotel class is built up, use the following code to build Index.
 
@@ -37,6 +39,9 @@ Index index = new Index().setFields(FieldBuilder.build(Hotel)).setName("testInde
 ```
 
 ## From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
+[SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
+[SearchableField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SearchableField.java)
+[ComplexField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/ComplexField.java)
 The helper here is to wrap some requirement underneath, like Searchable field does not need to set datatype anymore as they always EDM_STRING.
 ```
 List<Field> fields = new ArrayList<Field>();
