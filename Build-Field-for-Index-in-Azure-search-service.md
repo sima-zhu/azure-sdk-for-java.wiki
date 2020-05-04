@@ -9,6 +9,7 @@
 ```
 
 # Azure search fields from azure portal:
+After sending create index request to service, the portal will list fields here.
 ![Fields in Search portal](https://sizhurgdiag.blob.core.windows.net/search-doc/field_portal.jpg?sp=r&st=2020-05-04T19:03:07Z&se=2020-06-02T03:03:07Z&spr=https&sv=2019-10-10&sr=b&sig=ICQynfBxco%2FCi9DpY9je2uqO3BJ2sZRnK1uAqOVqnrc%3D)
 
 # Azure Java SDK build fields
