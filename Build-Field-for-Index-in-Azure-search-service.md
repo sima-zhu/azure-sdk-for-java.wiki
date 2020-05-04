@@ -31,7 +31,7 @@ Index index = new Index().setFields(fields).setName("testIndex");
 ## From FieldBuilder.java
 The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
 
-Annotations are under [indexes pkg](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/indexes/SimpleFieldProperty.java).
+Annotations are under [indexes pkg](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/indexes).
 
 The hotel class can reference [link](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/test/java/com/azure/search/documents/test/environment/models/Hotel.java).
 
