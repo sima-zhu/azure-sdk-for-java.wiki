@@ -1,6 +1,6 @@
 The sample codes includes some basic instructions on the 
 
-## Azure search fields from azure portal:
+## Azure search fields from azure portal
 After sending create index request to service, the portal will list fields here.
 
 <img src="https://sizhurgdiag.blob.core.windows.net/search-doc/field_portal.jpg?sp=r&st=2020-05-04T19:03:07Z&se=2020-06-02T03:03:07Z&spr=https&sv=2019-10-10&sr=b&sig=ICQynfBxco%2FCi9DpY9je2uqO3BJ2sZRnK1uAqOVqnrc%3D" width="600" height="400" />
@@ -67,6 +67,6 @@ Search SDK can do batch operation on upload, merge, and/or delete actions.
 ```
 // Hotel1(id = 1), Hotel2(id = 2), Hotel3(id = 3), Hotel4(id = 4)
 IndexDocumentsBatch<Hotel> batchOperations = new IndexDocumentsBatch<Hotel>()                                                    
-                                                   .addUploadActions(Hotel5(id=5));
+    .addUploadActions(Hotel5(id=5));
 serachIndexClient.indexDocuments(batchOperations);
 ```
