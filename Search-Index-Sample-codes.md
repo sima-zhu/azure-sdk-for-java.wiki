@@ -1,4 +1,5 @@
-# Include the package:
+
+## Include the package:
 
 ```xml
 <dependency>
@@ -8,13 +9,33 @@
 </dependency>
 ```
 
-# Azure search fields from azure portal:
+## Azure search fields from azure portal:
 After sending create index request to service, the portal will list fields here.
-![Fields in Search portal](https://sizhurgdiag.blob.core.windows.net/search-doc/field_portal.jpg?sp=r&st=2020-05-04T19:03:07Z&se=2020-06-02T03:03:07Z&spr=https&sv=2019-10-10&sr=b&sig=ICQynfBxco%2FCi9DpY9je2uqO3BJ2sZRnK1uAqOVqnrc%3D)
 
-# Azure Java SDK build fields
+<img src="https://sizhurgdiag.blob.core.windows.net/search-doc/field_portal.jpg?sp=r&st=2020-05-04T19:03:07Z&se=2020-06-02T03:03:07Z&spr=https&sv=2019-10-10&sr=b&sig=ICQynfBxco%2FCi9DpY9je2uqO3BJ2sZRnK1uAqOVqnrc%3D" width="600" height="400" />
 
-## From Field.java
+## Azure Java SDK build fields
+
+### From FieldBuilder.java
+FieldBuilder is a helper class which converts Java POJO to search index fields.
+The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
+
+If you have a Hotel.java model class
+```
+class Hotel {
+    @SearchableFieldProperty
+    String hotelName;
+    @SimpleFieldProperty(isKey = true)
+    String hotelId;
+    Address address;
+}
+```
+
+```
+Index index = new Index().setFields(FieldBuilder.build(Hotel)).setName("testIndex");
+```
+
+### From Field.java
 The class [Field](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/Field.java)
 ```
 List<Field> fields = new ArrayList<Field>();
@@ -29,20 +50,7 @@ fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
-## From FieldBuilder.java
-The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
-
-Annotations are under [indexes pkg](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/indexes).
-
-The hotel class can reference [link](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/test/java/com/azure/search/documents/test/environment/models/Hotel.java).
-
-Once the hotel class is built up, use the following code to build Index.
-
-```
-Index index = new Index().setFields(FieldBuilder.build(Hotel)).setName("testIndex");
-```
-
-## From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
+### From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
 [SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
 
 [SearchableField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SearchableField.java)
@@ -62,3 +70,4 @@ Field address = new ComplexField("address", false).setFields(helperToBuildFieldI
 fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
+
