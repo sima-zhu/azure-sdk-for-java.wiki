@@ -25,7 +25,7 @@ If you have a Hotel.java model class
 class Hotel {
     @SearchableFieldProperty
     String hotelName;
-    @SimpleFieldProperty(isKey = true)
+    @SimpleFieldProperty(isKey = true, isFilterable = true)
     String hotelId;
     Address address;
 }
