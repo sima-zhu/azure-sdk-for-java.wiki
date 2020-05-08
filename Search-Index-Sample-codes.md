@@ -62,7 +62,7 @@ fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
-## Upload index batch 
+## Upload batch documents
 Search SDK can do batch operation on upload, merge, and/or delete actions.
 ```
 // Hotel1(id = 1), Hotel2(id = 2), Hotel3(id = 3), Hotel4(id = 4)
