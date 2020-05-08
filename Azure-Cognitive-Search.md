@@ -12,7 +12,7 @@ A schema can be created in the Azure portal, or programmatically using the SDK o
 
 The fields collection is typically the largest part of an index, where each field is named, typed, and attributed with allowable behaviors that determine how it is used. The field type classifies the data that is stored in that field. Attributes are set on individual fields to specify how the field is used. 
 
-   -- **Index attributes**
+   - **Index attributes**
 
 Exactly one field in your index must be the designated as a key field that uniquely identifies each document.
 
