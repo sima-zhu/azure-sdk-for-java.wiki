@@ -66,7 +66,7 @@ Index index = new Index().setFields(fields).setName("testIndex");
 Search SDK can do batch operation on upload, merge, and/or delete actions.
 ```
 // Hotel1(id = 1), Hotel2(id = 2), Hotel3(id = 3), Hotel4(id = 4)
-IndexDocumentsBatch<Hotel> batchOperations = new IndexDocumentsBatch<Hotel>();
-batchOperations.addUploadActions(Hotel5(id=5));
+IndexDocumentsBatch<Hotel> batchOperations = new IndexDocumentsBatch<Hotel>()                                                    
+                                                   .addUploadActions(Hotel5(id=5));
 serachIndexClient.indexDocuments(batchOperations);
 ```
