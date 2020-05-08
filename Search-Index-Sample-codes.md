@@ -1,20 +1,11 @@
-
-## Include the package:
-
-```xml
-<dependency>
-    <groupId>com.azure</groupId>
-    <artifactId>azure-search-documents</artifactId>
-    <version>1.0.0-beta.2</version>
-</dependency>
-```
+The sample codes includes some basic instructions on the 
 
 ## Azure search fields from azure portal:
 After sending create index request to service, the portal will list fields here.
 
 <img src="https://sizhurgdiag.blob.core.windows.net/search-doc/field_portal.jpg?sp=r&st=2020-05-04T19:03:07Z&se=2020-06-02T03:03:07Z&spr=https&sv=2019-10-10&sr=b&sig=ICQynfBxco%2FCi9DpY9je2uqO3BJ2sZRnK1uAqOVqnrc%3D" width="600" height="400" />
 
-## Azure Java SDK build fields
+## Build index fields
 
 ### From FieldBuilder.java
 FieldBuilder is a helper class which converts Java POJO to search index fields.
@@ -71,3 +62,11 @@ fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
+## Upload index batch 
+Search SDK can do batch operation on upload, merge, and/or delete actions.
+```
+// Hotel1(id = 1), Hotel2(id = 2), Hotel3(id = 3), Hotel4(id = 4)
+IndexDocumentsBatch<Hotel> batchOperations = new IndexDocumentsBatch<Hotel>();
+batchOperations.addUploadActions(Hotel5(id=5));
+serachIndexClient.indexDocuments(batchOperations);
+```
