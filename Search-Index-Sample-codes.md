@@ -9,7 +9,12 @@ After sending create index request to service, the portal will list fields here.
 
 ### From FieldBuilder.java
 FieldBuilder is a helper class which converts Java POJO to search index fields.
-The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
+
+- **Configurable properties include**: `isKey`, `isSearchable`, `isFilerable`, `isSortable`, `isFacetable`, `isHidden`, `analyzer`, `indexAnalyzer`, `searchAnalyzer`.
+
+- **Available analyzers** string are listing here: [Link](https://docs.microsoft.com/en-us/azure/search/index-add-language-analyzers#language-analyzer-list)
+
+- The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
 
 If you have a Hotel.java model class
 ```
