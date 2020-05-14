@@ -7,7 +7,7 @@ After sending create index request to service, the portal will list fields here.
 
 ## Build index fields
 
-There are 3 ways of building the list of fields.
+**There are 3 ways of building the list of fields.**
 
 ### 1 .From FieldBuilder.java
 FieldBuilder is a helper class which converts Java POJO to search index fields.
