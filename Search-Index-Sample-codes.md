@@ -14,6 +14,8 @@ FieldBuilder is a helper class which converts Java POJO to search index fields.
 
 - **Available analyzers** string are listing here: [Link](https://docs.microsoft.com/en-us/azure/search/index-add-language-analyzers#language-analyzer-list)
 
+- For `EMD_COMPLEX_TYPE`, there is no annotation to add on the property field.
+
 - The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
 
 If you have a Hotel.java model class
