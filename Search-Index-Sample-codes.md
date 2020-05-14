@@ -9,7 +9,7 @@ After sending create index request to service, the portal will list fields here.
 
 There are 3 ways of building the list of fields.
 
-### From FieldBuilder.java
+### 1 .From FieldBuilder.java
 FieldBuilder is a helper class which converts Java POJO to search index fields.
 
 - **Configurable properties include**: `isKey`, `isSearchable`, `isFilerable`, `isSortable`, `isFacetable`, `isHidden`, `analyzer`, `indexAnalyzer`, `searchAnalyzer`.
@@ -49,7 +49,7 @@ Index index = new Index().setFields(FieldBuilder.build(Hotel.class)).setName("te
 
 
 
-### From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
+### 2. From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
 [SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
 
 [SearchableField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SearchableField.java)
@@ -72,7 +72,7 @@ fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
-### From Field.java
+### 3. From Field.java
 The class [Field](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/Field.java)
 ```
 List<Field> fields = new ArrayList<Field>();
