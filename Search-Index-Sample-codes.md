@@ -28,7 +28,7 @@ class Hotel {
 ```
 
 ```
-Index index = new Index().setFields(FieldBuilder.build(Hotel)).setName("testIndex");
+Index index = new Index().setFields(FieldBuilder.build(Hotel.class)).setName("testIndex");
 ```
 
 ### From Field.java
