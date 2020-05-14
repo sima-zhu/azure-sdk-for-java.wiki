@@ -7,12 +7,21 @@ After sending create index request to service, the portal will list fields here.
 
 ## Build index fields
 
+There are 3 ways of building the list of fields.
+
 ### From FieldBuilder.java
 FieldBuilder is a helper class which converts Java POJO to search index fields.
 
 - **Configurable properties include**: `isKey`, `isSearchable`, `isFilerable`, `isSortable`, `isFacetable`, `isHidden`, `analyzer`, `indexAnalyzer`, `searchAnalyzer`.
 
 - **Available analyzers** string are listing here: [Link](https://docs.microsoft.com/en-us/azure/search/index-add-language-analyzers#language-analyzer-list)
+
+
+- All available annotations to covert POJO to `Field`: 
+
+    * `@SimpleFieldProperty`
+    * `@SearchableFieldProperty`
+    * `@FieldIgnore`. 
 
 - For `EMD_COMPLEX_TYPE`, there is no annotation to add on the property field.
 
@@ -21,16 +30,46 @@ FieldBuilder is a helper class which converts Java POJO to search index fields.
 If you have a Hotel.java model class
 ```
 class Hotel {
+    // Add searchable field.
     @SearchableFieldProperty
     String hotelName;
+
+    // Add simple field
     @SimpleFieldProperty(isKey = true, isFilterable = true)
     String hotelId;
+
+    // Add complex field
     Address address;
 }
 ```
 
 ```
 Index index = new Index().setFields(FieldBuilder.build(Hotel.class)).setName("testIndex");
+```
+
+
+
+### From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
+[SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
+
+[SearchableField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SearchableField.java)
+
+[ComplexField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/ComplexField.java)
+
+The helper here is to wrap some requirement underneath, like Searchable field does not need to set datatype anymore as they always EDM_STRING.
+```
+
+
+List<Field> fields = new ArrayList<Field>();
+// Build Hotel name
+Field hotelName = new SearchableField("hotelName", false).build();
+// Build Hotel id
+Field hotelId = new SimpleField("hotelId",DataType.EDM_STRING, false).setFilterable(true).setKey(true).build();
+// Build Address
+Field address = new ComplexField("address", false).setFields(helperToBuildFieldInAddresss()).build();
+
+fields.addAll(Array.asList(hotelName, hotelId, address));
+Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
 ### From Field.java
@@ -47,29 +86,7 @@ Field address = new Field().setName("address").setType(DataType.EDM_COMPLEX_TYPE
 fields.addAll(Array.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
-
-### From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
-[SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
-
-[SearchableField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SearchableField.java)
-
-[ComplexField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/ComplexField.java)
-
-The helper here is to wrap some requirement underneath, like Searchable field does not need to set datatype anymore as they always EDM_STRING.
-```
-List<Field> fields = new ArrayList<Field>();
-// Build Hotel name
-Field hotelName = new SearchableField("hotelName", false).build();
-// Build Hotel id
-Field hotelId = new SimpleField("hotelId",DataType.EDM_STRING, false).setFilterable(true).setKey(true).build();
-// Build Address
-Field address = new ComplexField("address", false).setFields(helperToBuildFieldInAddresss()).build();
-
-fields.addAll(Array.asList(hotelName, hotelId, address));
-Index index = new Index().setFields(fields).setName("testIndex");
-```
-
-## Upload batch documents
+## How to do a batch operation.
 Search SDK can do batch operation on upload, merge, and/or delete actions.
 ```
 // Hotel1(id = 1), Hotel2(id = 2), Hotel3(id = 3), Hotel4(id = 4)
