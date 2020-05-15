@@ -19,11 +19,11 @@ FieldBuilder is a helper class which converts Java POJO to search index fields.
 
 - All available annotations to covert POJO to `Field`: 
 
-    * `@SimpleFieldProperty`
-    * `@SearchableFieldProperty`
-    * `@FieldIgnore`. 
+    * `@SimpleFieldProperty`: The annotation mainly used for non-searchable field. Accept primitive data types.
+    * `@SearchableFieldProperty`: The annotation mainly used for searchable field. Only accept string data types.
+    * `@FieldIgnore`: Use the annotation when you do not want to convert the property to search field.
 
-- For `EMD_COMPLEX_TYPE`, there is no annotation to add on the property field.
+- For `EDM_COMPLEX_TYPE`, there is no annotation to add on the property field.
 
 - The class [FieldBuilder](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/FieldBuilder.java).
 
@@ -46,8 +46,6 @@ class Hotel {
 ```
 Index index = new Index().setFields(FieldBuilder.build(Hotel.class)).setName("testIndex");
 ```
-
-
 
 ### 2. From helper model class (SimpleField.java, SearchableField.java, ComplexField.java)
 [SimpleField](https://github.com/Azure/azure-sdk-for-java/blob/master/sdk/search/azure-search-documents/src/main/java/com/azure/search/documents/models/SimpleField.java)
