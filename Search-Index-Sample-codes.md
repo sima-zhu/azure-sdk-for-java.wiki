@@ -19,8 +19,8 @@ FieldBuilder is a helper class which converts Java POJO to search index fields.
 
 - All available annotations to covert POJO to `Field`: 
 
-    * `@SimpleFieldProperty`: The annotation mainly used for non-searchable field. Accept primitive data types.
-    * `@SearchableFieldProperty`: The annotation mainly used for searchable field. Only accept string data types.
+    * `@SimpleFieldProperty`: The annotation is mainly used for non-searchable field. Accept primitive data types.
+    * `@SearchableFieldProperty`: The annotation is mainly used for searchable field. Only accept string data types.
     * `@FieldIgnore`: Use the annotation when you do not want to convert the property to search field.
 
 - For `EDM_COMPLEX_TYPE`, there is no annotation to add on the property field.
