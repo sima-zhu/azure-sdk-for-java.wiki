@@ -66,7 +66,7 @@ Field hotelId = new SimpleField("hotelId",DataType.EDM_STRING, false).setFiltera
 // Build Address
 Field address = new ComplexField("address", false).setFields(helperToBuildFieldInAddresss()).build();
 
-fields.addAll(Array.asList(hotelName, hotelId, address));
+fields.addAll(Arrays.asList(hotelName, hotelId, address));
 Index index = new Index().setFields(fields).setName("testIndex");
 ```
 
